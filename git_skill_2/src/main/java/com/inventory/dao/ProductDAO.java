@@ -20,7 +20,7 @@ public class ProductDAO {
     }
 
     // READ
-    public Product getProduct(int id) {
+    public Product getProduct(Long id) {
         Session session = HibernateUtil.getSessionFactory().openSession();
         Product product = session.get(Product.class, id);
         session.close();
@@ -28,7 +28,7 @@ public class ProductDAO {
     }
 
     // UPDATE
-    public void updateProduct(int id, double price, int quantity) {
+    public void updateProduct(Long id, double price, int quantity) {
         Session session = HibernateUtil.getSessionFactory().openSession();
         Transaction tx = session.beginTransaction();
 
@@ -44,7 +44,7 @@ public class ProductDAO {
     }
 
     // DELETE
-    public void deleteProduct(int id) {
+    public void deleteProduct(Long id) {
         Session session = HibernateUtil.getSessionFactory().openSession();
         Transaction tx = session.beginTransaction();
 
